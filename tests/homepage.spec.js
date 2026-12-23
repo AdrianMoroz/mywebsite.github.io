@@ -4,6 +4,7 @@ import { projects, rotationIntervalMs } from '../src/projects.js';
 const destinations = [
   ['Lietuvos atlasas', 'Explore the atlas', 'https://atlasas.adrianmoroz.lt/'],
   ['The Last Disciple', 'Play The Last Disciple', 'https://spooky.adrianmoroz.lt/'],
+  ['Witcher 1 Combo Assist', 'View on GitHub', 'https://github.com/AdrianMoroz/witcher1-combo-assist'],
 ];
 
 function activeProject(page) {
@@ -39,7 +40,7 @@ test('serves prerendered project links alongside the built browser module', asyn
   await expect(await request.get(script)).toBeOK();
 });
 
-test('introduces Adrian and shows both illustrated project links without JavaScript', async ({ browser, baseURL }) => {
+test('introduces Adrian and shows all illustrated project links without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
   try {
     await page.goto('/');
@@ -319,12 +320,13 @@ test('animates slide changes only when reduced motion is not requested', async (
   expect(await animationName()).toBe('none');
 });
 
-test('keeps both project choices above the fold on a desktop viewport', async ({ page }) => {
+test('keeps all project choices above the fold on a desktop viewport', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await openCarousel(page);
-  const game = page.getByRole('button', { name: 'The Last Disciple', exact: true });
+  const choices = projectChoices(page);
+  await expect(choices).toHaveCount(destinations.length);
   const frame = await page.getByRole('main').boundingBox();
-  await expect(game).toBeInViewport({ ratio: 1 });
+  for (const choice of await choices.all()) await expect(choice).toBeInViewport({ ratio: 1 });
   expect(frame.y + frame.height).toBeLessThan(900);
 });
 
@@ -353,6 +355,10 @@ test.describe('on a narrow touch screen', () => {
 
     await next.tap();
     await expect(activeProject(page)).toHaveText('The Last Disciple');
+    await next.tap();
+    await expect(activeProject(page)).toHaveText('Witcher 1 Combo Assist');
+    await expect(page.getByRole('link', { name: 'View on GitHub' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   });
 
   test('keeps the same link when a touch spans an autoplay tick', async ({ page }) => {
