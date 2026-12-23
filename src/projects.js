@@ -30,4 +30,18 @@ export const projects = [
       alt: 'A guard and the player character in a stone courtyard from The Last Disciple.',
     },
   },
+  {
+    id: 'witcher1-combo-assist',
+    title: 'Witcher 1 Combo Assist',
+    category: 'Open-source accessibility',
+    description: 'A native Rust utility for Windows that continues timed sword combos in The Witcher: Enhanced Edition without changing game files, damage or difficulty. Currently in alpha.',
+    url: 'https://github.com/AdrianMoroz/witcher1-combo-assist',
+    linkLabel: 'View on GitHub',
+    cover: {
+      src: '/assets/projects/witcher1-combo-assist.webp',
+      width: 1200,
+      height: 500,
+      alt: 'Illustration of a computer mouse beside a miniature steel sword.',
+    },
+  },
 ];
