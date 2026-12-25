@@ -229,7 +229,8 @@ body {
 }
 
 .carousel :focus-visible,
-.home__support-link:focus-visible {
+.home__support-link:focus-visible,
+.home__footer a:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
@@ -238,6 +239,37 @@ body {
   outline-color: #fff;
   box-shadow: 0 0 0 3px var(--ink);
 }
+
+.home__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.4rem 0.25rem 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.home__footer small { font-size: inherit; }
+
+.home__footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.home__footer a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--accent);
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+
+.home__footer a:hover { color: var(--ink); }
 
 .visually-hidden {
   position: absolute;
