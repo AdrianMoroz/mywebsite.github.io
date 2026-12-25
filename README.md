@@ -32,6 +32,12 @@ npm test
 
 In the repository’s **Settings → Pages**, use **GitHub Actions** as the source and keep `adrianmoroz.lt` as the custom domain. The workflow in `.github/workflows/pages.yml` builds pull requests and deploys `dist/` from `main`. No change to DNS or either project subdomain is needed. The existing root `CNAME` is preserved; the custom domain for an Actions deployment is managed in Pages settings.
 
+## Search appearance
+
+- The homepage declares a 96 × 96 PNG favicon at `/assets/favicon-96.png`, rendered from the existing SVG artwork. Keep its public URL stable and regenerate it from `public/assets/favicon.svg` if the branding changes.
+- The canonical homepage, social metadata, and WebSite/Person structured data are in `index.html`. The crawler files are `public/robots.txt` and `public/sitemap.xml`.
+- After deployment, verify that the homepage, favicon, robots.txt and sitemap return HTTP 200 on the custom domain. In Google Search Console, submit the sitemap and request indexing for the homepage through URL Inspection. Google may take days or weeks to refresh its favicon and does not guarantee display.
+
 ## Image sources
 
 - Lietuvos atlasas: the [atlas’s own seal illustration](https://github.com/AdrianMoroz/Lietuvos-Atlasas-Pilot/blob/45dd44f711e00cbd1acf5ae1368f55bcab2d60d5/src/assets/illustrations/seal-hero.png).

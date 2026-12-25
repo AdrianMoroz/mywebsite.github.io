@@ -382,3 +382,61 @@ test.describe('on a narrow touch screen', () => {
     await expect(page).toHaveURL(destinations[0][2]);
   });
 });
+
+test('prerenders SEO metadata and serves crawlable favicon and sitemap', async ({ request, browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  try {
+    await page.goto('/');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://adrianmoroz.lt/');
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://adrianmoroz.lt/');
+    const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
+    expect(graph.find((item) => item['@type'] === 'WebSite').name).toBe('Adrian Moroz');
+    expect(graph.find((item) => item['@type'] === 'Person').sameAs).toContain('https://github.com/AdrianMoroz');
+
+    const favicon = page.locator('link[rel="icon"]');
+    await expect(favicon).toHaveAttribute('sizes', '96x96');
+    const iconUrl = await favicon.getAttribute('href');
+    const icon = await request.get(iconUrl);
+    await expect(icon).toBeOK();
+    expect(icon.headers()['content-type']).toContain('image/png');
+    const bytes = await icon.body();
+    expect(bytes.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+    expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([96, 96]);
+
+    const robots = await request.get('/robots.txt');
+    await expect(robots).toBeOK();
+    expect(await robots.text()).toContain('Sitemap: https://adrianmoroz.lt/sitemap.xml');
+    const sitemap = await request.get('/sitemap.xml');
+    await expect(sitemap).toBeOK();
+    expect(await sitemap.text()).toContain('<loc>https://adrianmoroz.lt/</loc>');
+
+    const footer = page.getByRole('contentinfo');
+    await expect(footer).toContainText(/© \d{4} Adrian Moroz/);
+    await expect(footer.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/AdrianMoroz');
+    await expect(footer.getByRole('link', { name: 'Website source' })).toHaveAttribute('href', 'https://github.com/AdrianMoroz/mywebsite.github.io');
+  } finally {
+    await page.close();
+  }
+});
+
+test('updates the prerendered copyright year after hydration without a mismatch', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  const nextYear = new Date().getFullYear() + 1;
+  await page.clock.setFixedTime(new Date(nextYear, 6, 1));
+  await openCarousel(page);
+  await expect(page.getByRole('contentinfo')).toContainText(`© ${nextYear} Adrian Moroz`);
+  expect(errors).toEqual([]);
+});
+
+test('footer links fit a narrow viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await openCarousel(page);
+  const footer = page.getByRole('contentinfo');
+  await footer.scrollIntoViewIfNeeded();
+  await expect(footer.getByRole('navigation', { name: 'Footer' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
