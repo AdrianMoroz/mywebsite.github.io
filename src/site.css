@@ -312,3 +312,45 @@ body {
     from { opacity: 0.3; }
   }
 }
+
+.home__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.home__languages {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline-start: auto;
+  border: 1.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.home__languages a {
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding-inline: 0.45rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 750;
+  text-decoration: none;
+  border-radius: 7px;
+}
+
+.home__languages a:hover { background: var(--paper); }
+.home__languages a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--mint);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.home__languages a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  z-index: 1;
+}

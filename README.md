@@ -4,11 +4,15 @@ The React homepage for [adrianmoroz.lt](https://adrianmoroz.lt/). Vite builds a 
 
 ## Update the projects
 
-- **Add or reorder projects:** edit the `projects` array in `src/projects.js`. Give each project a unique `id`, title, category, description, link label, URL, and cover image. Put images in `public/assets/projects/`, with accurate alt text and intrinsic width and height.
-- **Change autoplay:** edit `rotationIntervalMs` in the same file. The default is `7000` (7 seconds); use a whole number of at least `1000` milliseconds.
+- **Add or reorder projects:** edit the `projects` array in `src/projects.js`. Give each project a unique `id`, title, category, description, link label, URL, and cover image. Put images in `public/assets/projects/`, with accurate alt text and intrinsic width and height. Add Polish and Lithuanian copy in the `projectTranslations` table in the same file.
+- **Change autoplay:** edit `rotationIntervalMs` in the same file. The default is `5000` (5 seconds); use a whole number of at least `1000` milliseconds.
 - **Change the page:** `src/App.jsx` owns the intro, `src/ProjectCarousel.jsx` owns the cards and controls, `src/useCarousel.js` owns the carousel behavior, and `src/site.css` owns the styling.
 
 Hovering over or holding a finger on a card temporarily suspends autoplay. Keyboard focus or manual navigation pauses it until the visitor selects **Start autoplay**. It starts paused and skips transitions when the visitor prefers reduced motion.
+
+## Languages
+
+English (/) is the default; Polish (/pl/) and Lithuanian (/lt/) have their own prerendered pages, so the top-right language links work even without JavaScript and can be bookmarked. Project names and destinations stay the same. Edit the interface text and search descriptions in `src/locales.js`, and the project-specific translations in `src/projects.js`. The build emits localized HTML titles, language attributes, canonical URLs, and reciprocal hreflang links. All three pages are listed in the sitemap.
 
 ## Preview and test
 

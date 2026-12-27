@@ -1,13 +1,13 @@
 import { useId } from 'react';
 import { useCarousel } from './useCarousel.js';
 
-function ProjectCard({ project, hidden, position }) {
+function ProjectCard({ project, hidden, position, copy }) {
   return (
     <article
       className="project"
       data-carousel-slide=""
       hidden={hidden}
-      aria-roledescription={position ? 'slide' : undefined}
+      aria-roledescription={position ? copy.slide : undefined}
       aria-label={position}
     >
       <img className={project.coverLayout === 'map' ? 'project__cover project__cover--map' : 'project__cover'} {...project.cover} />
@@ -15,7 +15,7 @@ function ProjectCard({ project, hidden, position }) {
         <div>
           <span className="project__category">{project.category}</span>
           <h3 lang={project.titleLanguage}>{project.title}</h3>
-          <p>{project.description}{project.attribution && (<> Map data: <a href={project.attribution.url}>{project.attribution.label}</a>.</>)}</p>
+          <p>{project.description}{project.attribution && (<> {copy.mapData} <a href={project.attribution.url}>{project.attribution.label}</a>.</>)}</p>
         </div>
         <a className="project__link" href={project.url}>
           {project.linkLabel} <span aria-hidden="true">↗</span>
@@ -35,12 +35,12 @@ function CarouselArrow({ label, path, onClick }) {
   );
 }
 
-export default function ProjectCarousel({ projects, intervalMs }) {
+export default function ProjectCarousel({ projects, intervalMs, copy }) {
   const heading = useId();
   const {
     rootRef, viewportRef, activeIndex, announcedIndex, interactive, interval, playing, pause, select, toggleRotation,
   } = useCarousel(projects.length, intervalMs);
-  const position = (index) => `${index + 1} of ${projects.length}`;
+  const position = (index) => copy.position(index + 1, projects.length);
   const announcedProject = projects[announcedIndex];
 
   function handleFocus({ target }) {
@@ -59,25 +59,25 @@ export default function ProjectCarousel({ projects, intervalMs }) {
     <section
       className={interactive ? 'carousel carousel--enhanced' : 'carousel'}
       aria-labelledby={heading}
-      aria-roledescription={interactive ? 'carousel' : undefined}
+      aria-roledescription={interactive ? copy.carousel : undefined}
       data-carousel=""
       data-interval={interval}
       ref={rootRef}
       onFocus={handleFocus}
     >
       <div className="carousel__header">
-        <h2 id={heading}>Projects</h2>
+        <h2 id={heading}>{copy.projects}</h2>
         {interactive && (
           <button className="carousel__toggle" type="button" data-rotation-toggle="" onClick={toggleRotation}>
-            {playing ? 'Pause autoplay' : 'Start autoplay'}
+            {playing ? copy.pause : copy.start}
           </button>
         )}
       </div>
       <div className="carousel__viewport" ref={viewportRef}>
         {interactive && (
           <div className="carousel__arrows" onKeyDown={handleNavigationKey}>
-            <CarouselArrow label="Previous project" path="m15 6-6 6 6 6" onClick={() => select(activeIndex - 1)} />
-            <CarouselArrow label="Next project" path="m9 6 6 6-6 6" onClick={() => select(activeIndex + 1)} />
+            <CarouselArrow label={copy.previous} path="m15 6-6 6 6 6" onClick={() => select(activeIndex - 1)} />
+            <CarouselArrow label={copy.next} path="m9 6 6 6-6 6" onClick={() => select(activeIndex + 1)} />
           </div>
         )}
         {projects.map((project, index) => (
@@ -86,11 +86,12 @@ export default function ProjectCarousel({ projects, intervalMs }) {
             project={project}
             hidden={interactive && index !== activeIndex}
             position={interactive ? position(index) : undefined}
+            copy={copy}
           />
         ))}
       </div>
       {interactive && (
-        <div className="carousel__picker" role="group" aria-label="Choose a project" onKeyDown={handleNavigationKey}>
+        <div className="carousel__picker" role="group" aria-label={copy.choose} onKeyDown={handleNavigationKey}>
           {projects.map((project, index) => (
             <button
               key={project.id}

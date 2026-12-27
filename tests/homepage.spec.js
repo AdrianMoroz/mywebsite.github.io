@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { projects, rotationIntervalMs } from '../src/projects.js';
+import { projects, localizedProjects, rotationIntervalMs } from '../src/projects.js';
+import { languages, translations } from '../src/locales.js';
 
 const destinations = [
   ['Lietuvos atlasas', 'Explore the atlas', 'https://atlasas.adrianmoroz.lt/'],
@@ -204,6 +205,10 @@ test('pauses on keyboard focus and does not hide a focused link or restart on bl
   const interval = await rotationInterval(page);
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Buy me a coffee', exact: true })).toBeFocused();
+  for (const { name } of languages) {
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('link', { name, exact: true })).toBeFocused();
+  }
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Start autoplay' })).toBeFocused();
 
@@ -262,6 +267,10 @@ test('keeps a project link focused if the visitor reached it before the script l
     await expect(game).toBeVisible();
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: 'Buy me a coffee', exact: true })).toBeFocused();
+    for (const { name } of languages) {
+      await page.keyboard.press('Tab');
+      await expect(page.getByRole('link', { name, exact: true })).toBeFocused();
+    }
     await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
     await expect(game).toBeFocused();
@@ -449,3 +458,59 @@ test('footer links fit a narrow viewport', async ({ page }) => {
   await expect(footer.getByRole('navigation', { name: 'Footer' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test('language links work without JavaScript and expose localized, indexable pages', async ({ browser, baseURL, request }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  try {
+    await page.goto('/');
+    for (const { code, name, path } of [languages[1], languages[2], languages[0]]) {
+      await page.getByRole('link', { name, exact: true }).click();
+      await expect(page).toHaveURL(new URL(path, baseURL).href);
+      const copy = translations[code];
+      await expect(page.locator('html')).toHaveAttribute('lang', code);
+      await expect(page).toHaveTitle(copy.title);
+      await expect(page.getByRole('heading', { name: copy.projects })).toBeVisible();
+      await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', 'page');
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://adrianmoroz.lt' + path);
+      for (const other of languages) {
+        await expect(page.locator(`link[rel="alternate"][hreflang="${other.code}"]`))
+          .toHaveAttribute('href', 'https://adrianmoroz.lt' + other.path);
+      }
+      for (const [index, project] of localizedProjects(code).entries()) {
+        const card = page.getByRole('article').nth(index);
+        await expect(card).toContainText(project.description);
+        await expect(card.getByRole('img')).toHaveAttribute('alt', project.cover.alt);
+        await expect(card.getByRole('link', { name: project.linkLabel })).toHaveAttribute('href', project.url);
+        if (code !== 'en') {
+          expect(project.description).not.toBe(projects[index].description);
+          expect(project.cover.alt).not.toBe(projects[index].cover.alt);
+        }
+      }
+      await expect(page.getByRole('contentinfo').getByRole('link', { name: copy.source })).toBeVisible();
+    }
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    for (const { path } of languages) expect(sitemap).toContain(`<loc>https://adrianmoroz.lt${path}</loc>`);
+  } finally {
+    await page.close();
+  }
+});
+
+for (const { code, name, path } of languages.filter(({ code }) => code !== 'en')) {
+  test(`${name} carousel hydrates and fits narrow screens`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+    await page.goto(path);
+    const copy = translations[code];
+    await expect(page.getByRole('button', { name: copy.start })).toBeVisible();
+    expect(await rotationInterval(page)).toBe(5_000);
+    await page.getByRole('button', { name: copy.next }).click();
+    await expect(activeProject(page)).toHaveText(projects[1].title);
+    await expect(page.getByRole('status')).toHaveText(`${projects[1].title} (${copy.position(2, projects.length)})`);
+    await expect(page.getByRole('navigation', { name: copy.language })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    expect(errors).toEqual([]);
+  });
+}
