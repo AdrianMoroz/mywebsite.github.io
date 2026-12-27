@@ -10,12 +10,12 @@ function ProjectCard({ project, hidden, position }) {
       aria-roledescription={position ? 'slide' : undefined}
       aria-label={position}
     >
-      <img className="project__cover" {...project.cover} />
+      <img className={project.coverLayout === 'map' ? 'project__cover project__cover--map' : 'project__cover'} {...project.cover} />
       <div className="project__body">
         <div>
           <span className="project__category">{project.category}</span>
           <h3 lang={project.titleLanguage}>{project.title}</h3>
-          <p>{project.description}</p>
+          <p>{project.description}{project.attribution && (<> Map data: <a href={project.attribution.url}>{project.attribution.label}</a>.</>)}</p>
         </div>
         <a className="project__link" href={project.url}>
           {project.linkLabel} <span aria-hidden="true">↗</span>

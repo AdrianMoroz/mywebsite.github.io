@@ -160,6 +160,12 @@ body {
   object-position: center 20%;
 }
 
+.project__cover--map {
+  object-fit: contain;
+  object-position: center;
+  background: #10191f;
+}
+
 .project__body {
   display: flex;
   flex-wrap: wrap;
