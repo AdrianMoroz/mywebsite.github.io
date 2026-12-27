@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import ProjectCarousel from './ProjectCarousel.jsx';
-import { projects, rotationIntervalMs } from './projects.js';
+import { localizedProjects, rotationIntervalMs } from './projects.js';
+import { languages, translations } from './locales.js';
 
-function SiteFooter({ initialYear }) {
+function SiteFooter({ initialYear, copy }) {
   const [year, setYear] = useState(initialYear);
 
   useEffect(() => {
@@ -12,29 +13,46 @@ function SiteFooter({ initialYear }) {
   return (
     <footer className="home__footer">
       <small>© <time dateTime={String(year)}>{year}</time> Adrian Moroz.</small>
-      <nav aria-label="Footer">
+      <nav aria-label={copy.footer}>
         <a href="https://github.com/AdrianMoroz">GitHub</a>
-        <a href="https://github.com/AdrianMoroz/mywebsite.github.io">Website source</a>
+        <a href="https://github.com/AdrianMoroz/mywebsite.github.io">{copy.source}</a>
       </nav>
     </footer>
   );
 }
 
-export default function App({ initialYear = new Date().getFullYear() }) {
+function LanguageSelector({ locale, copy }) {
+  return (
+    <nav className="home__languages" aria-label={copy.language}>
+      {languages.map(({ code, name, path }) => (
+        <a key={code} href={path} hrefLang={code} lang={code} aria-label={name}
+          aria-current={code === locale ? 'page' : undefined}>
+          {code.toUpperCase()}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+export default function App({ initialYear = new Date().getFullYear(), locale = 'en' }) {
+  const copy = translations[locale] ?? translations.en;
   return (
     <>
-      <a className="home__support-link" href="https://paypal.me/adrianmoroz1999">
-        Buy me a coffee
-      </a>
+      <div className="home__topbar">
+        <a className="home__support-link" href="https://paypal.me/adrianmoroz1999">
+          {copy.support}
+        </a>
+        <LanguageSelector locale={locale} copy={copy} />
+      </div>
       <main className="home__card">
         <header className="home__intro">
-          <span className="label">Hello, internet</span>
+          <span className="label">{copy.greeting}</span>
           <h1>Adrian Moroz<span>.</span></h1>
-          <p>A home for the things I build on the web. Pick a project below to try it.</p>
+          <p>{copy.intro}</p>
         </header>
-        <ProjectCarousel projects={projects} intervalMs={rotationIntervalMs} />
+        <ProjectCarousel projects={localizedProjects(locale)} intervalMs={rotationIntervalMs} copy={copy} />
       </main>
-      <SiteFooter initialYear={initialYear} />
+      <SiteFooter initialYear={initialYear} copy={copy} />
     </>
   );
 }

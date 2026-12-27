@@ -1,3 +1,4 @@
+import { rotationIntervalMs } from './projects.js';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
@@ -7,7 +8,7 @@ const touchEndEvents = ['pointerup', 'pointercancel'];
 export function useCarousel(count, intervalMs) {
   const interval = Number.isInteger(intervalMs) && intervalMs >= 1_000 && intervalMs <= 2_147_483_647
     ? intervalMs
-    : 7_000;
+    : rotationIntervalMs;
   const rootRef = useRef(null);
   const viewportRef = useRef(null);
   const rotationRef = useRef(null);
