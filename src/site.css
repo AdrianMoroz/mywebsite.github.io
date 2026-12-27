@@ -160,6 +160,12 @@ body {
   object-position: center 20%;
 }
 
+.project__cover--map {
+  object-fit: contain;
+  object-position: center;
+  background: #10191f;
+}
+
 .project__body {
   display: flex;
   flex-wrap: wrap;
@@ -280,6 +286,19 @@ body {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@media (min-width: 52rem) {
+  .carousel__picker:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  }
+
+  .carousel__picker button {
+    min-inline-size: 0;
+    padding: 0.3rem 0.45rem;
+    line-height: 1.15;
+  }
 }
 
 @media (max-width: 35rem) {

@@ -5,6 +5,8 @@ const destinations = [
   ['Lietuvos atlasas', 'Explore the atlas', 'https://atlasas.adrianmoroz.lt/'],
   ['The Last Disciple', 'Play The Last Disciple', 'https://spooky.adrianmoroz.lt/'],
   ['Witcher 1 Combo Assist', 'View on GitHub', 'https://github.com/AdrianMoroz/witcher1-combo-assist'],
+  ['Ingredient Inspector', 'Try Ingredient Inspector', 'https://ingredient-inspector.adrianmoroz1999.workers.dev/'],
+  ['Vilnius Evac Sim', 'Open the simulation', 'https://vilnius-evakuacija.alluringpin2.chatgpt.site/'],
 ];
 
 function activeProject(page) {
@@ -358,6 +360,13 @@ test.describe('on a narrow touch screen', () => {
     await next.tap();
     await expect(activeProject(page)).toHaveText('Witcher 1 Combo Assist');
     await expect(page.getByRole('link', { name: 'View on GitHub' })).toBeVisible();
+    await next.tap();
+    await expect(activeProject(page)).toHaveText('Ingredient Inspector');
+    await expect(page.getByRole('link', { name: 'Try Ingredient Inspector' })).toBeVisible();
+    await next.tap();
+    await expect(activeProject(page)).toHaveText('Vilnius Evac Sim');
+    await expect(page.getByRole('link', { name: 'Open the simulation' })).toBeVisible();
+    await expect(page.getByRole('link', { name: '© OpenStreetMap contributors' })).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   });
 

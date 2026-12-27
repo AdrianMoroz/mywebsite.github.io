@@ -44,4 +44,37 @@ export const projects = [
       alt: 'Illustration of a computer mouse beside a miniature steel sword.',
     },
   },
+  {
+    id: 'ingredient-inspector',
+    title: 'Ingredient Inspector',
+    category: 'Privacy-first PWA · Prototype',
+    description: 'Scan retail barcodes or read ingredient labels on your device against a personal watchlist. Online product lookup is not enabled yet.',
+    url: 'https://ingredient-inspector.adrianmoroz1999.workers.dev/',
+    linkLabel: 'Try Ingredient Inspector',
+    cover: {
+      src: '/assets/projects/ingredient-inspector.jpg',
+      width: 552,
+      height: 330,
+      alt: 'Ingredient Inspector prototype showing barcode scanning, label OCR and watchlist tabs.',
+    },
+  },
+  {
+    id: 'vilnius-evac-sim',
+    title: 'Vilnius Evac Sim',
+    category: 'Interactive simulation · Prototype',
+    description: 'Explore how road closures change the routes of 500 simulated agents across Vilnius. An educational hackathon prototype, not emergency guidance.',
+    url: 'https://vilnius-evakuacija.alluringpin2.chatgpt.site/',
+    linkLabel: 'Open the simulation',
+    coverLayout: 'map',
+    attribution: {
+      label: '© OpenStreetMap contributors',
+      url: 'https://www.openstreetmap.org/copyright',
+    },
+    cover: {
+      src: '/assets/projects/vilnius-evac-sim.jpg',
+      width: 1348,
+      height: 926,
+      alt: 'Vilnius evacuation simulation showing the city road network, simulated agents, and route controls.',
+    },
+  },
 ];
