@@ -288,6 +288,19 @@ body {
   white-space: nowrap;
 }
 
+@media (min-width: 52rem) {
+  .carousel__picker:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  }
+
+  .carousel__picker button {
+    min-inline-size: 0;
+    padding: 0.3rem 0.45rem;
+    line-height: 1.15;
+  }
+}
+
 @media (max-width: 35rem) {
   .carousel { --cover-ratio: 1.65; }
 }
