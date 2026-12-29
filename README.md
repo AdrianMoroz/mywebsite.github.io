@@ -46,5 +46,5 @@ In the repository’s **Settings → Pages**, use **GitHub Actions** as the sour
 
 - Lietuvos atlasas: the [atlas’s own seal illustration](https://github.com/AdrianMoroz/Lietuvos-Atlasas-Pilot/blob/45dd44f711e00cbd1acf5ae1368f55bcab2d60d5/src/assets/illustrations/seal-hero.png).
 - The Last Disciple: a screenshot of the first playable courtyard from [the browser game](https://spooky.adrianmoroz.lt/), cropped to remove the interface.
-- Ingredient Inspector: a screenshot of the [deployed development prototype](https://ingredient-inspector.adrianmoroz1999.workers.dev/).
+- Ingredient Inspector: the [app’s original illustration](https://github.com/AdrianMoroz/ingredient-inspector/blob/56c42c0eaa2b94c3d251b8f2af70e3d64275229b/src/field-kit.svg), framed for the carousel.
 - Vilnius Evac Sim: a screenshot of the [browser simulation](https://vilnius-evakuacija.alluringpin2.chatgpt.site/); map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).

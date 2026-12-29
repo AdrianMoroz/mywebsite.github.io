@@ -52,10 +52,10 @@ export const projects = [
     url: 'https://ingredient-inspector.adrianmoroz1999.workers.dev/',
     linkLabel: 'Try Ingredient Inspector',
     cover: {
-      src: '/assets/projects/ingredient-inspector.jpg',
+      src: '/assets/projects/ingredient-inspector.svg',
       width: 552,
-      height: 330,
-      alt: 'Ingredient Inspector prototype showing barcode scanning, label OCR and watchlist tabs.',
+      height: 230,
+      alt: 'A magnifying glass over a cream tube and a carton on a lavender background.',
     },
   },
   {
@@ -105,7 +105,7 @@ const projectTranslations = {
       category: 'PWA dbająca o prywatność · Prototyp',
       description: 'Skanuj kody kreskowe produktów lub odczytuj etykiety ze składem na swoim urządzeniu i porównuj je z własną listą obserwowanych składników. Wyszukiwanie produktów online nie jest jeszcze dostępne.',
       linkLabel: 'Wypróbuj Ingredient Inspector',
-      alt: 'Prototyp Ingredient Inspector z zakładkami skanowania kodów, rozpoznawania tekstu etykiet i listy obserwowanych składników.',
+      alt: 'Lupa nad tubką kremu i kartonem na lawendowym tle.',
     },
     'vilnius-evac-sim': {
       category: 'Interaktywna symulacja · Prototyp',
@@ -137,7 +137,7 @@ const projectTranslations = {
       category: 'Privatumą sauganti PWA · Prototipas',
       description: 'Nuskaitykite prekių brūkšninius kodus arba sudedamųjų dalių etiketes savo įrenginyje ir palyginkite su asmeniniu stebimų ingredientų sąrašu. Internetinė produktų paieška dar nepasiekiama.',
       linkLabel: 'Išbandyti Ingredient Inspector',
-      alt: 'Ingredient Inspector prototipas su brūkšninių kodų nuskaitymo, etikečių teksto atpažinimo ir stebimų ingredientų sąrašo kortelėmis.',
+      alt: 'Didinamasis stiklas virš kremo tūbelės ir kartoninės pakuotės levandų spalvos fone.',
     },
     'vilnius-evac-sim': {
       category: 'Interaktyvi simuliacija · Prototipas',
